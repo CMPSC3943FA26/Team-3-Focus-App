@@ -15,6 +15,11 @@ import { ThemeProvider, useTheme } from '../../theme/ThemeContext';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
+// Screens reached from buttons, not from the tab bar. Since SDK 58 a tab with
+// href: null is treated as unreachable and bounces back to Home, so these stay
+// real tabs and only their tab bar item is hidden.
+const HIDDEN_TAB = { tabBarItemStyle: { display: 'none' as const } };
+
 function ThemedTabs() {
   const { theme } = useTheme();
 
@@ -36,7 +41,7 @@ function ThemedTabs() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="time-outline" color={color} size={size} />
+            <Ionicons name="time-outline" color={color as string} size={size} />
           ),
         }}
       />
@@ -45,7 +50,7 @@ function ThemedTabs() {
         options={{
           title: 'Calendar',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="calendar-outline" color={color} size={size} />
+            <Ionicons name="calendar-outline" color={color as string} size={size} />
           ),
         }}
       />
@@ -54,7 +59,7 @@ function ThemedTabs() {
         options={{
           title: 'Goals',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="trophy-outline" color={color} size={size} />
+            <Ionicons name="trophy-outline" color={color as string} size={size} />
           ),
         }}
       />
@@ -63,14 +68,18 @@ function ThemedTabs() {
         options={{
           title: 'Settings',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" color={color} size={size} />
+            <Ionicons name="settings-outline" color={color as string} size={size} />
           ),
         }}
       />
-      <Tabs.Screen name="alarms" options={{ href: null }} />
-      <Tabs.Screen name="reminders" options={{ href: null }} />
-      <Tabs.Screen name="quiet-hours" options={{ href: null }} />
-      <Tabs.Screen name="events" options={{ href: null }} />
+      <Tabs.Screen name="alarms" options={HIDDEN_TAB} />
+      <Tabs.Screen name="reminders" options={HIDDEN_TAB} />
+      <Tabs.Screen name="quiet-hours" options={HIDDEN_TAB} />
+      <Tabs.Screen name="events" options={HIDDEN_TAB} />
+      <Tabs.Screen name="tasks" options={HIDDEN_TAB} />
+      <Tabs.Screen name="time-log" options={HIDDEN_TAB} />
+      <Tabs.Screen name="daily-target" options={HIDDEN_TAB} />
+      <Tabs.Screen name="task-types" options={HIDDEN_TAB} />
     </Tabs>
   );
 }
