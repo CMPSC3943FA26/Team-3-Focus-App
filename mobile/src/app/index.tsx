@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { addDays } from 'date-fns';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -49,7 +49,7 @@ export default function HomeScreen() {
   const [entries, setEntries] = useState<TimeEntry[]>([]);
   const [target, setTarget] = useState(DEFAULT_DAILY_TARGET_MINUTES);
   const [offer, setOffer] = useState<ReplanOffer | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   useReminderSync();
   useSnoozeResponse();
