@@ -22,7 +22,7 @@ import { ClockText } from '@/components/ui/ClockText';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SettingRow } from '@/components/ui/SettingRow';
 import { DAY_LABELS, parseOffsets } from '@/constants/reminders';
-import { ALARM_SOUNDS, DEFAULT_SOUND, knownSound } from '@/constants/sounds';
+import { ALARM_SOUNDS, DEFAULT_SOUND, customSoundsSupported, knownSound } from '@/constants/sounds';
 import { apiErrorMessage } from '@/lib/api';
 import { createAlarm, deleteAlarm, getAlarm, updateAlarm } from '@/services/alarms';
 import { getReminderPrefs } from '@/services/reminderPrefs';
@@ -280,36 +280,28 @@ export default function AlarmFormScreen() {
             />
           </Card>
 
-          {ALARM_SOUNDS.length ? (
-            <Card>
-              <Text style={[fieldLabel, { marginBottom: theme.spacing.md }]}>Sound</Text>
-              <PillGroup
-                options={[
-                  { value: DEFAULT_SOUND, label: 'Default' },
-                  ...ALARM_SOUNDS.map((option) => ({ value: option.file, label: option.label })),
-                ]}
-                selected={[sound]}
-                onSelect={setSound}
-              />
-            </Card>
-          ) : (
-            <Card>
-              <SettingRow
-                title="Sound"
-                description="Custom sounds are coming later"
-                control={
-                  <Text
-                    style={{
-                      color: theme.colors.textSecondary,
-                      fontSize: theme.typography.size.body,
-                      fontFamily: theme.typography.family.regular,
-                    }}>
-                    Default
-                  </Text>
-                }
-              />
-            </Card>
-          )}
+          <Card>
+            <Text style={[fieldLabel, { marginBottom: theme.spacing.md }]}>Sound</Text>
+            <PillGroup
+              options={[
+                { value: DEFAULT_SOUND, label: 'Default' },
+                ...ALARM_SOUNDS.map((option) => ({ value: option.file, label: option.label })),
+              ]}
+              selected={[sound]}
+              onSelect={setSound}
+            />
+            {!customSoundsSupported ? (
+              <Text
+                style={{
+                  marginTop: theme.spacing.sm,
+                  color: theme.colors.textSecondary,
+                  fontSize: theme.typography.size.caption,
+                  fontFamily: theme.typography.family.regular,
+                }}>
+                Expo Go plays the default sound. The chosen sound plays in the installed app.
+              </Text>
+            ) : null}
+          </Card>
 
           {!isNew ? (
             <Pressable onPress={onDelete} style={{ alignItems: 'center', paddingVertical: theme.spacing.md }}>
