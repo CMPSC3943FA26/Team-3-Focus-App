@@ -1,56 +1,26 @@
-# Welcome to your Expo app 👋
+# Time Sight mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The Expo (React Native) app for Time Sight. Setup, running on a phone and connecting to the server are covered in the [README at the repo root](../README.md).
 
-## Get started
+## Commands
 
-1. Install dependencies
+Run these from inside `mobile/`.
 
-   ```bash
-   npm install
-   ```
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npx expo start` | Start the dev server and show the QR code for Expo Go |
+| `npx expo start -c` | Same, with the bundler cache cleared |
+| `npx tsc --noEmit` | Type-check the project |
+| `npm run lint` | Run the linter |
 
-2. Start the app
+## Where things live
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Path | Contents |
+| --- | --- |
+| `src/app/` | Screens. Expo Router turns each file into a route. |
+| `src/components/` | Shared pieces used by more than one screen. `ui/` holds the small building blocks. |
+| `src/services/` | Data access: local storage, server calls, notifications. |
+| `src/lib/` | Pure helpers for dates, pace, urgency and planning. |
+| `theme/` | Color, spacing and type tokens, plus the theme context. |
+| `assets/` | App icon and splash images. |
