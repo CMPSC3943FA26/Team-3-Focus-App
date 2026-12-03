@@ -35,7 +35,7 @@ export function TaskRow({
   const dueColors = due && !task.is_completed ? urgencyColors(theme.colors, dueUrgency(due)) : null;
   const meta = [task.estimated_minutes ? formatDuration(task.estimated_minutes) : null, due ? dueText(due) : null]
     .filter(Boolean)
-    .join(' · ');
+    .join(' Â· ');
 
   return (
     <View
